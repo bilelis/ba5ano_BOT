@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BA5ANO BOT – Free Fire خدمات البوت</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Cairo:wght@300;400;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ff-orange: #ff6a00;
+    --ff-gold: #ffd700;
+    --ff-red: #ff1a1a;
+    --ff-dark: #0a0500;
+    --ff-card: #110800;
+    --ff-border: #2a1500;
+    --neon-orange: 0 0 20px rgba(255,106,0,0.7), 0 0 60px rgba(255,106,0,0.3);
+    --neon-gold: 0 0 20px rgba(255,215,0,0.7), 0 0 60px rgba(255,215,0,0.3);
+    --text-primary: #fff5e0;
+    --text-muted: #8a6a40;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--ff-dark);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    direction: rtl;
+  }
+
+  /* FIRE BG GRID */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,106,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,106,0,0.04) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none; z-index: 0;
+  }
+
+  section, nav, footer { position: relative; z-index: 1; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.9rem 5%;
+    background: rgba(10,5,0,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,106,0,0.2);
+    z-index: 1000;
+  }
+
+  .nav-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900; font-size: 1.1rem; letter-spacing: 0.1em;
+    background: linear-gradient(90deg, var(--ff-orange), var(--ff-gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.95rem; color: var(--text-muted); text-decoration: none;
+    font-weight: 600; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--ff-gold); text-shadow: var(--neon-gold); }
+
+  .nav-cta {
+    font-family: 'Cairo', sans-serif; font-size: 0.85rem; font-weight: 700;
+    padding: 0.5rem 1.3rem;
+    background: linear-gradient(135deg, var(--ff-orange), var(--ff-red));
+    color: #fff; text-decoration: none; border-radius: 4px;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover { box-shadow: var(--neon-orange); transform: translateY(-2px); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 9rem 5% 5rem;
+    overflow: hidden;
+  }
+
+  .hero-bg-glow {
+    position: absolute; border-radius: 50%; filter: blur(100px); pointer-events: none;
+  }
+  .glow-1 { width: 600px; height: 600px; background: rgba(255,106,0,0.12); top: -100px; left: -200px; animation: floatGlow 9s ease-in-out infinite; }
+  .glow-2 { width: 400px; height: 400px; background: rgba(255,30,0,0.08); bottom: 0; right: -100px; animation: floatGlow 7s ease-in-out infinite reverse; }
+
+  @keyframes floatGlow {
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-40px) scale(1.08); }
+  }
+
+  .ff-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em;
+    color: var(--ff-gold); border: 1px solid rgba(255,215,0,0.35);
+    padding: 0.35rem 1.2rem; margin-bottom: 1.5rem;
+    animation: badgeBlink 3s ease-in-out infinite;
+  }
+  @keyframes badgeBlink {
+    0%,100% { box-shadow: 0 0 10px rgba(255,215,0,0.3); }
+    50% { box-shadow: 0 0 25px rgba(255,215,0,0.7); }
+  }
+
+  .hero-title {
+    font-family: 'Orbitron', sans-serif; font-weight: 900;
+    font-size: clamp(2.8rem, 9vw, 6.5rem);
+    line-height: 1; letter-spacing: 0.06em; margin-bottom: 0.75rem;
+  }
+  .title-main {
+    display: block;
+    background: linear-gradient(135deg, #fff 0%, var(--ff-gold) 40%, var(--ff-orange) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    filter: drop-shadow(0 0 30px rgba(255,106,0,0.5));
+    animation: fireGlow 4s ease-in-out infinite;
+  }
+  @keyframes fireGlow {
+    0%,100% { filter: drop-shadow(0 0 20px rgba(255,106,0,0.5)); }
+    50% { filter: drop-shadow(0 0 60px rgba(255,215,0,0.8)); }
+  }
+  .title-sub {
+    font-family: 'Cairo', sans-serif; font-weight: 900;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    color: var(--ff-orange); text-shadow: var(--neon-orange);
+    display: block; letter-spacing: 0.1em; margin-top: 0.5rem;
+  }
+
+  .hero-tagline {
+    font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 700;
+    color: var(--ff-gold); letter-spacing: 0.08em;
+    margin-bottom: 1rem; text-shadow: var(--neon-gold);
+  }
+
+  .hero-desc {
+    font-size: clamp(0.95rem, 1.8vw, 1.1rem); color: var(--text-muted);
+    max-width: 640px; line-height: 1.9; margin-bottom: 2.5rem; font-weight: 400;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+
+  .btn-fire {
+    font-family: 'Cairo', sans-serif; font-size: 1rem; font-weight: 700;
+    padding: 0.9rem 2.5rem;
+    background: linear-gradient(135deg, var(--ff-red), var(--ff-orange), var(--ff-gold));
+    background-size: 200%; color: #fff; border: none; cursor: pointer;
+    text-decoration: none; display: inline-block; border-radius: 4px;
+    transition: all 0.4s;
+    animation: firePulse 3s ease-in-out infinite;
+  }
+  .btn-fire:hover { background-position: right; box-shadow: var(--neon-orange); transform: translateY(-3px); }
+  @keyframes firePulse {
+    0%,100% { box-shadow: 0 0 20px rgba(255,106,0,0.5); }
+    50% { box-shadow: 0 0 50px rgba(255,106,0,0.9), 0 0 80px rgba(255,215,0,0.3); }
+  }
+
+  .btn-outline {
+    font-family: 'Cairo', sans-serif; font-size: 1rem; font-weight: 700;
+    padding: 0.9rem 2rem;
+    background: transparent; color: var(--ff-gold);
+    border: 1px solid rgba(255,215,0,0.5); text-decoration: none;
+    display: inline-block; border-radius: 4px; transition: all 0.3s;
+  }
+  .btn-outline:hover { background: rgba(255,215,0,0.08); box-shadow: var(--neon-gold); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 4rem;
+    flex-wrap: wrap; justify-content: center;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Orbitron', sans-serif; font-size: 1.9rem; font-weight: 900;
+    color: var(--ff-orange); text-shadow: var(--neon-orange); display: block;
+  }
+  .stat-label {
+    font-size: 0.8rem; color: var(--text-muted); font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 6rem 5%; }
+
+  .section-header { text-align: center; margin-bottom: 3.5rem; }
+  .section-tag {
+    font-family: 'Share Tech Mono', monospace; font-size: 0.75rem;
+    letter-spacing: 0.2em; color: var(--ff-orange); text-transform: uppercase;
+    display: block; margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Cairo', sans-serif; font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 900;
+    background: linear-gradient(90deg, #fff, var(--ff-gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .section-line {
+    width: 80px; height: 2px; margin: 0.8rem auto 0;
+    background: linear-gradient(90deg, var(--ff-red), var(--ff-gold));
+    box-shadow: var(--neon-orange);
+  }
+
+  /* ── MENU / PRICING ── */
+  #pricing { background: linear-gradient(180deg, var(--ff-dark) 0%, #0d0600 100%); }
+
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.8rem; max-width: 1200px; margin: 0 auto;
+  }
+
+  .menu-card {
+    background: var(--ff-card);
+    border: 1px solid var(--ff-border);
+    padding: 2rem 1.8rem;
+    position: relative; overflow: hidden;
+    transition: all 0.4s;
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  }
+  .menu-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--ff-red), var(--ff-orange), var(--ff-gold));
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .menu-card:hover { border-color: rgba(255,106,0,0.5); transform: translateY(-5px); }
+  .menu-card:hover::before { opacity: 1; }
+
+  .menu-card.hot {
+    border-color: rgba(255,106,0,0.6);
+    background: linear-gradient(135deg, rgba(255,106,0,0.06), rgba(255,215,0,0.03));
+    box-shadow: 0 0 30px rgba(255,106,0,0.1);
+  }
+  .menu-card.hot::before { opacity: 1; }
+
+  .hot-badge {
+    position: absolute; top: 14px; left: -28px;
+    background: linear-gradient(90deg, var(--ff-red), var(--ff-orange));
+    color: #fff; font-size: 0.6rem; font-weight: 700;
+    letter-spacing: 0.15em; padding: 0.25rem 2.5rem;
+    transform: rotate(-35deg);
+  }
+
+  .card-icon { font-size: 2.8rem; margin-bottom: 0.8rem; display: block; }
+  .card-name {
+    font-family: 'Orbitron', sans-serif; font-size: 1.05rem; font-weight: 700;
+    color: var(--ff-gold); margin-bottom: 0.4rem; letter-spacing: 0.05em;
+  }
+  .menu-card.hot .card-name { color: var(--ff-orange); text-shadow: 0 0 10px rgba(255,106,0,0.5); }
+
+  .card-desc { font-size: 0.92rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 1.2rem; }
+  .card-desc strong { color: var(--ff-gold); font-weight: 700; }
+
+  .card-features { list-style: none; margin-bottom: 1.5rem; }
+  .card-features li {
+    font-size: 0.88rem; color: #c8a070; padding: 0.35rem 0;
+    border-bottom: 1px solid rgba(255,106,0,0.06);
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .card-features li::before { content: '🔥'; font-size: 0.75rem; flex-shrink: 0; }
+
+  .card-price-box {
+    display: flex; align-items: baseline; gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+  .card-price {
+    font-family: 'Orbitron', sans-serif; font-size: 2.5rem; font-weight: 900;
+    color: var(--ff-orange); text-shadow: var(--neon-orange);
+  }
+  .menu-card.hot .card-price { color: var(--ff-gold); text-shadow: var(--neon-gold); }
+  .price-currency { font-size: 1rem; font-weight: 700; color: var(--text-muted); }
+  .price-period { font-size: 0.75rem; color: var(--text-muted); font-family: 'Share Tech Mono', monospace; }
+
+  .card-note {
+    font-size: 0.78rem; color: var(--text-muted); margin-bottom: 1.2rem;
+    background: rgba(255,106,0,0.06); padding: 0.4rem 0.7rem;
+    border-right: 2px solid var(--ff-orange); font-weight: 600;
+  }
+
+  .btn-order {
+    width: 100%; font-family: 'Cairo', sans-serif; font-size: 0.95rem; font-weight: 700;
+    padding: 0.8rem; border: none; cursor: pointer;
+    text-decoration: none; display: block; text-align: center;
+    border-radius: 3px; transition: all 0.3s;
+  }
+  .btn-order-regular {
+    background: transparent; border: 1px solid rgba(255,106,0,0.4);
+    color: var(--ff-orange);
+  }
+  .btn-order-regular:hover { background: rgba(255,106,0,0.1); box-shadow: var(--neon-orange); }
+  .btn-order-hot {
+    background: linear-gradient(135deg, var(--ff-red), var(--ff-orange));
+    color: #fff;
+  }
+  .btn-order-hot:hover { box-shadow: var(--neon-orange); transform: translateY(-2px); }
+
+  /* ── APK CARD (full width) ── */
+  .apk-card {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, rgba(255,30,0,0.08), rgba(255,106,0,0.06), rgba(255,215,0,0.04));
+    border: 1px solid rgba(255,106,0,0.5);
+    padding: 2.5rem;
+    position: relative; overflow: hidden;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  }
+  .apk-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--ff-red), var(--ff-orange), var(--ff-gold), var(--ff-orange), var(--ff-red));
+    background-size: 200%;
+    animation: borderSlide 3s linear infinite;
+  }
+  @keyframes borderSlide { to { background-position: 200%; } }
+
+  .apk-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center;
+  }
+  .apk-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--ff-red), var(--ff-orange));
+    color: #fff; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em;
+    padding: 0.25rem 0.8rem; margin-bottom: 0.8rem;
+  }
+  .apk-title {
+    font-family: 'Orbitron', sans-serif; font-size: 1.6rem; font-weight: 900;
+    background: linear-gradient(135deg, #fff, var(--ff-gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 0.6rem;
+  }
+  .apk-desc { font-size: 0.95rem; color: var(--text-muted); line-height: 1.8; }
+  .apk-features-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+  }
+  .apk-feat {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.85rem; color: #c8a070; font-weight: 600;
+  }
+  .apk-feat::before { content: '✦'; color: var(--ff-gold); font-size: 0.7rem; }
+  .apk-price-row {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 1.5rem; flex-wrap: wrap; gap: 1rem;
+  }
+
+  /* ── PAYMENT ── */
+  #payment { background: #0d0600; }
+
+  .payment-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.2rem; max-width: 900px; margin: 0 auto;
+  }
+  .payment-item {
+    background: var(--ff-card); border: 1px solid var(--ff-border);
+    padding: 1.5rem; text-align: center;
+    transition: all 0.3s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .payment-item:hover { border-color: rgba(255,106,0,0.4); transform: translateY(-3px); }
+  .pay-icon { font-size: 2.5rem; margin-bottom: 0.6rem; display: block; }
+  .pay-name { font-size: 1rem; font-weight: 700; color: var(--ff-gold); margin-bottom: 0.25rem; }
+  .pay-note { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* ── REVIEWS ── */
+  #reviews { background: var(--ff-dark); }
+
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+  }
+  .review-card {
+    background: var(--ff-card); border: 1px solid var(--ff-border);
+    padding: 1.8rem; transition: all 0.3s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  }
+  .review-card:hover { border-color: rgba(255,106,0,0.35); transform: translateY(-3px); }
+  .review-header { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1rem; }
+  .review-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 1rem; flex-shrink: 0;
+  }
+  .av1 { background: linear-gradient(135deg, var(--ff-red), var(--ff-orange)); }
+  .av2 { background: linear-gradient(135deg, var(--ff-orange), var(--ff-gold)); color: #000; }
+  .av3 { background: linear-gradient(135deg, #cc00ff, var(--ff-red)); }
+  .av4 { background: linear-gradient(135deg, var(--ff-gold), #ff8800); color: #000; }
+
+  .review-name { font-weight: 700; font-size: 0.95rem; color: #fff; display: block; }
+  .review-stars { color: var(--ff-gold); font-size: 0.8rem; margin-top: 0.1rem; }
+  .review-text { font-size: 0.9rem; color: var(--text-muted); line-height: 1.8; }
+  .review-text strong { color: var(--ff-gold); font-weight: 700; }
+  .review-plan {
+    display: inline-block; margin-top: 1rem;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em;
+    padding: 0.15rem 0.6rem; border: 1px solid rgba(255,106,0,0.4);
+    color: var(--ff-orange); text-transform: uppercase;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: linear-gradient(135deg, rgba(255,106,0,0.06) 0%, rgba(255,30,0,0.04) 100%);
+    text-align: center;
+  }
+  .contact-box {
+    max-width: 580px; margin: 0 auto;
+    border: 1px solid rgba(255,106,0,0.35);
+    padding: 4rem 3rem; background: var(--ff-card); position: relative; overflow: hidden;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  }
+  .contact-box::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(255,106,0,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .contact-icon { font-size: 4rem; margin-bottom: 1rem; filter: drop-shadow(0 0 20px rgba(255,106,0,0.6)); }
+  .contact-title {
+    font-family: 'Cairo', sans-serif; font-size: 1.7rem; font-weight: 900;
+    color: #fff; margin-bottom: 0.75rem;
+  }
+  .contact-desc { color: var(--text-muted); font-size: 1rem; line-height: 1.8; margin-bottom: 2rem; }
+  .btn-tg {
+    display: inline-flex; align-items: center; gap: 0.8rem;
+    font-family: 'Cairo', sans-serif; font-size: 1rem; font-weight: 700;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, #0088cc, #00aaff);
+    color: #fff; text-decoration: none; border-radius: 4px;
+    animation: tgPulse 3s ease-in-out infinite; transition: all 0.3s;
+  }
+  .btn-tg:hover { transform: translateY(-3px); box-shadow: 0 0 30px rgba(0,170,255,0.5); }
+  @keyframes tgPulse {
+    0%,100% { box-shadow: 0 0 20px rgba(0,170,255,0.4); }
+    50% { box-shadow: 0 0 40px rgba(0,170,255,0.8); }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--ff-border); padding: 1.8rem 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem; background: rgba(10,5,0,0.95);
+  }
+  .footer-logo {
+    font-family: 'Orbitron', sans-serif; font-size: 0.9rem; font-weight: 900;
+    background: linear-gradient(90deg, var(--ff-orange), var(--ff-gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .footer-copy { font-size: 0.78rem; color: var(--text-muted); }
+  .footer-link { font-size: 0.78rem; color: var(--text-muted); text-decoration: none; transition: color 0.3s; }
+  .footer-link:hover { color: var(--ff-gold); }
+
+  /* ── REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; }
+  .d3 { transition-delay: 0.3s; } .d4 { transition-delay: 0.4s; } .d5 { transition-delay: 0.5s; }
+
+  /* ── MOBILE ── */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--ff-orange); transition: all 0.3s; }
+
+  @media (max-width: 900px) {
+    .apk-inner { grid-template-columns: 1fr; }
+    .apk-features-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 0.9rem 4%; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-links.open {
+      display: flex; flex-direction: column;
+      position: fixed; inset: 0;
+      background: rgba(10,5,0,0.98);
+      align-items: center; justify-content: center;
+      gap: 2rem; z-index: 999;
+    }
+    .nav-links.open a { font-size: 1.3rem; }
+    section { padding: 4rem 4%; }
+    .contact-box { padding: 2.5rem 1.5rem; }
+    footer { flex-direction: column; text-align: center; }
+    .apk-features-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">BA5ANO BOT 🔥</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#pricing">الخدمات</a></li>
+    <li><a href="#payment">الدفع</a></li>
+    <li><a href="#reviews">التقييمات</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">اطلب الآن 🔥</a>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-glow glow-1"></div>
+  <div class="hero-bg-glow glow-2"></div>
+
+  <div class="ff-badge">🎮 Free Fire Tunisia — تونس 🔥 خدمات بوت</div>
+
+  <h1 class="hero-title">
+    <span class="title-main">BA5ANO BOT</span>
+    <span class="title-sub">خدمات بوت وأتمتة فري فاير</span>
+  </h1>
+
+  <p class="hero-tagline">🏆 نراكز على العلم العربي — ضرب من تونس 🇹🇳</p>
+  <p class="hero-desc">
+    مرحبا يا نجوم الساحة! نقدّم خدمات بوت حصريّة لـ Free Fire — بوت صديق، بوت ليفل، بوت غلوري، وأبكاي مميّزة. دفع بالدينار التونسي عبر بوسطة د17 وكرت الريتشارج 🔥
+  </p>
+
+  <div class="hero-actions">
+    <a href="#pricing" class="btn-fire">اكتشف الخدمات 🎯</a>
+    <a href="#contact" class="btn-outline">تواصل معنا ✈️</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">200+</span>
+      <span class="stat-label">مستخدم نشط</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">99%</span>
+      <span class="stat-label">نسبة النجاح</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">24/7</span>
+      <span class="stat-label">دعم فوري</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">🇹🇳</span>
+      <span class="stat-label">تونس بالقلب</span>
+    </div>
+  </div>
+</section>
+
+<!-- MENU / PRICING -->
+<section id="pricing">
+  <div class="section-header reveal">
+    <span class="section-tag">// قائمة الخدمات</span>
+    <h2 class="section-title">اختار خدمتك يا برشا 🔥</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="menu-grid">
+
+    <!-- 1. BOT SADI9 -->
+    <div class="menu-card hot reveal d1">
+      <div class="hot-badge">الأكثر طلبًا</div>
+      <span class="card-icon">🤖</span>
+      <div class="card-name">بوت صديق</div>
+      <p class="card-desc">تبي <strong>سكواد 5 أو 6</strong>؟ البوت صديق يملا سكوادك بلاعبين ويجيك بـ <strong>لاق سكويد</strong> وراقصات وإيموشن حلوين في الماتش!</p>
+      <ul class="card-features">
+        <li>سكواد 5 أو 6 أوتوماتيك</li>
+        <li>لاق سكويد للخصم 🎯</li>
+        <li>راقصات وإيموشن حصرية</li>
+        <li>آمن 100% — زيرو باند</li>
+      </ul>
+      <div class="card-price-box">
+        <span class="card-price">20</span>
+        <span class="price-currency">DT</span>
+        <span class="price-period">/ أول مرة</span>
+      </div>
+      <div class="card-note">🔄 بعد أول مرة → كل 3 أشهر بـ 20DT فقط</div>
+      <a href="https://t.me/BA5ANO_ANTIBAN" target="_blank" class="btn-order btn-order-hot">اطلب الآن ✈️</a>
+    </div>
+
+    <!-- 2. GLORY -->
+    <div class="menu-card reveal d2">
+      <span class="card-icon">👑</span>
+      <div class="card-name">بوت غلوري</div>
+      <p class="card-desc">عندك <strong>كلان ضعيف</strong>؟ البوت يروّضله ويطلعله <strong>ليفل قوي</strong> بلا تعب — كلانك يبني ليفل 9 بسرعة!</p>
+      <ul class="card-features">
+        <li>تطوير كلان سريع 🏆</li>
+        <li>وصول لليفل القوي</li>
+        <li>بدون مجهود منك</li>
+        <li>يشتغل 24/7</li>
+      </ul>
+      <div class="card-price-box">
+        <span class="card-price">15</span>
+        <span class="price-currency">DT</span>
+        <span class="price-period">/ خدمة</span>
+      </div>
+      <div class="card-note">💎 سعر ثابت للخدمة الكاملة</div>
+      <a href="https://t.me/BA5ANO_ANTIBAN" target="_blank" class="btn-order btn-order-regular">اطلب الآن ✈️</a>
+    </div>
+
+    <!-- 3. BOT LEVEL -->
+    <div class="menu-card reveal d3">
+      <span class="card-icon">⬆️</span>
+      <div class="card-name">بوت ليفل</div>
+      <p class="card-desc">ما تحبش تضيع وقتك تلعب لليفل؟ البوت يزيد ليفلك <strong>تلقائيًا</strong> وانت راقد — إستيقظ وانت بليفل أعلى!</p>
+      <ul class="card-features">
+        <li>رفع ليفل أوتوماتيك</li>
+        <li>يشتغل 3 أشهر كاملة</li>
+        <li>آمن ومحمي</li>
+        <li>نتائج ملموسة سريعة</li>
+      </ul>
+      <div class="card-price-box">
+        <span class="card-price">15</span>
+        <span class="price-currency">DT</span>
+        <span class="price-period">/ 3 أشهر</span>
+      </div>
+      <div class="card-note">⏱️ خدمة 3 أشهر كاملة بـ 15DT</div>
+      <a href="https://t.me/BA5ANO_ANTIBAN" target="_blank" class="btn-order btn-order-regular">اطلب الآن ✈️</a>
+    </div>
+
+    <!-- 4. BOT LIKE -->
+    <div class="menu-card reveal d4">
+      <span class="card-icon">❤️</span>
+      <div class="card-name">بوت لايك</div>
+      <p class="card-desc">تبي يزيدوا <strong>لايكاتك</strong> في الجيم؟ البوت يزيد لايك بشكل طبيعي — ابدو بروفايل مميز قدام الكل!</p>
+      <ul class="card-features">
+        <li>زيادة لايك طبيعية</li>
+        <li>خدمة شهرين كاملين</li>
+        <li>بروفايل أكثر جاذبية</li>
+        <li>سريع وفعّال</li>
+      </ul>
+      <div class="card-price-box">
+        <span class="card-price">20</span>
+        <span class="price-currency">DT</span>
+        <span class="price-period">/ شهرين</span>
+      </div>
+      <div class="card-note">🗓️ خدمتين كاملتين بـ 20DT</div>
+      <a href="https://t.me/BA5ANO_ANTIBAN" target="_blank" class="btn-order btn-order-regular">اطلب الآن ✈️</a>
+    </div>
+
+    <!-- 5. BOT APK (WIDE) -->
+    <div class="menu-card apk-card reveal d5">
+      <div class="apk-inner">
+        <div>
+          <span class="apk-badge">🌟 النسخة VIP الاحترافية</span>
+          <div class="apk-title">بوت APK الكامل</div>
+          <p class="apk-desc">
+            النسخة الأقوى! تنزّلها في تليفونك وفيها <strong>برشا بينيفيت</strong> حصرية — تلبّس روحك كيف ما تحب، هيدشوت، إيموشن داخل العبد، لاق الخصوم في سكويد، وأكثر بكثير!
+          </p>
+          <div class="card-price-box" style="margin-top:1rem;">
+            <span class="card-price" style="font-size:3rem;">30</span>
+            <span class="price-currency" style="font-size:1.2rem;">DT</span>
+            <span class="price-period">/ 3 أشهر</span>
+          </div>
+          <div class="card-note" style="margin-bottom:1.2rem;">🔥 3 أشهر كاملة بـ 30DT — أفضل صفقة!</div>
+          <a href="https://t.me/BA5ANO_ANTIBAN" target="_blank" class="btn-order btn-order-hot" style="width:auto; display:inline-block; padding: 0.8rem 2rem;">اطلب APK الآن 🚀</a>
+        </div>
+        <div>
+          <div class="apk-features-grid">
+            <div class="apk-feat">هيدشوت أوتو 🎯</div>
+            <div class="apk-feat">إيموشن داخل العبد</div>
+            <div class="apk-feat">تلبيس شخصيتك</div>
+            <div class="apk-feat">لاق الخصوم في سكويد</div>
+            <div class="apk-feat">سبام اللاعبين</div>
+            <div class="apk-feat">يشتغل في تليفونك</div>
+            <div class="apk-feat">تحديثات مجانية</div>
+            <div class="apk-feat">دعم فوري 24/7</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<section id="payment">
+  <div class="section-header reveal">
+    <span class="section-tag">// طرق الدفع</span>
+    <h2 class="section-title">ادفع بسهولة 💳</h2>
+    <div class="section-line"></div>
+    <p style="color:var(--text-muted); margin-top:1rem; font-size:0.95rem; font-weight:600;">
+      ندّمك خيارات دفع تونسية 100% — بدون بطاقة بنكية!
+    </p>
+  </div>
+
+  <div class="payment-grid">
+    <div class="payment-item reveal d1">
+      <span class="pay-icon">📮</span>
+      <div class="pay-name">بوسطة D17</div>
+      <div class="pay-note">تحويل فوري عبر تطبيق D17</div>
+    </div>
+    <div class="payment-item reveal d2">
+      <span class="pay-icon">📱</span>
+      <div class="pay-name">Tunisie Telecom</div>
+      <div class="pay-note">كرت ريشارج تونيزي تيليكوم</div>
+    </div>
+    <div class="payment-item reveal d3">
+      <span class="pay-icon">🔶</span>
+      <div class="pay-name">Orange</div>
+      <div class="pay-note">كرت ريشارج أورانج تونس</div>
+    </div>
+    <div class="payment-item reveal d4">
+      <span class="pay-icon">🟣</span>
+      <div class="pay-name">Ooredoo</div>
+      <div class="pay-note">كرت ريشارج أوريدو تونس</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-header reveal">
+    <span class="section-tag">// تقييمات العملاء</span>
+    <h2 class="section-title">شنو قالوا زملاؤك 🌟</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card reveal d1">
+      <div class="review-header">
+        <div class="review-avatar av1">Z</div>
+        <div>
+          <span class="review-name">ZmoulouTN 🇹🇳</span>
+          <div class="review-stars">★★★★★</div>
+        </div>
+      </div>
+      <p class="review-text">والله بوت صديق <strong>أحلى حاجة</strong>! السكواد تمليا وأنا نلعب والإيموشن كانت تشفع — أصحابي ما صدّقوش كيف عملتها 😂🔥</p>
+      <span class="review-plan">بوت صديق</span>
+    </div>
+
+    <div class="review-card reveal d2">
+      <div class="review-header">
+        <div class="review-avatar av2">S</div>
+        <div>
+          <span class="review-name">Saber_FF 🔥</span>
+          <div class="review-stars">★★★★★</div>
+        </div>
+      </div>
+      <p class="review-text">الAPK هو الأقوى! <strong>هيدشوت تلقائي</strong> وتلبيس شخصيتي كيفما حبيت — ما حصلت باند ولا مرة من 3 أشهر. خدمة من القلب 💪</p>
+      <span class="review-plan">بوت APK</span>
+    </div>
+
+    <div class="review-card reveal d3">
+      <div class="review-header">
+        <div class="review-avatar av3">M</div>
+        <div>
+          <span class="review-name">MedoGamer 🎮</span>
+          <div class="review-stars">★★★★★</div>
+        </div>
+      </div>
+      <p class="review-text">كلاني كان في ليفل 2 والله — بعد أسبوع مع بوت غلوري <strong>وصل ليفل 8</strong>! الدفع عبر D17 سهل وسريع. أنصح بيه كل واحد 🏆</p>
+      <span class="review-plan">بوت غلوري</span>
+    </div>
+
+    <div class="review-card reveal d4">
+      <div class="review-header">
+        <div class="review-avatar av4">H</div>
+        <div>
+          <span class="review-name">Hamza_King 👑</span>
+          <div class="review-stars">★★★★★</div>
+        </div>
+      </div>
+      <p class="review-text">بوت ليفل رفّعني <strong>20 ليفل في شهر</strong> وأنا نرقد! السعر ما كانش — 15DT بس وخدمة 3 أشهر. أسرع من أي حاجة جربتها 🚀</p>
+      <span class="review-plan">بوت ليفل</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-box reveal">
+    <div class="contact-icon">✈️</div>
+    <h2 class="contact-title">جاهز تبدأ؟ تواصل معنا الآن! 🔥</h2>
+    <p class="contact-desc">
+      كلمنا على تيليجرام — رد فوري، دعم بالعربي، ونساعدك تختار أفضل خدمة ليك بالدينار التونسي 🇹🇳
+    </p>
+    <a href="https://t.me/BA5ANO_ANTIBAN" target="_blank" rel="noopener" class="btn-tg">
+      <span>✈️</span>
+      <span>تكلم معنا على تيليجرام</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">BA5ANO BOT 🔥</div>
+  <span class="footer-copy">© 2026 BA5ANO BOT — تونس 🇹🇳 — جميع الحقوق محفوظة</span>
+  <a href="https://t.me/BA5ANO_ANTIBAN" target="_blank" class="footer-link">@BA5ANO_ANTIBAN</a>
+</footer>
+
+<script>
+  // Hamburger
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  document.querySelectorAll('#navLinks a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
